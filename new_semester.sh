@@ -17,11 +17,9 @@ lastsem=$2
 (echo "$lastsem" | grep -Eq "^(ws|ss)[0-9]{2}$") || (echo "Error: Invalid semester passed: $lastsem" && exit 2)
 
 # Update the semester set in the config file
-sed -e "s/current_semester = [ws]s[0-9]\{2\}/current_semester = $1/" -i "" config/_default/config.toml
-
+sed -i -E "s/current_semester = \".*\"/current_semester = \"$sem\"/" config/_default/config.toml
 # Update the semester set in the config file
-sed -e "s/archive_path = [ws]s[0-9]\{2\}/archive_path = $2/" -i "" config/_default/config.toml
-
+sed -i -E "s/archive_path = \".*\"/archive_path = \"$lastsem\"/" config/_default/config.toml
 
 # emtpy the schedule
 printf "[[slot]]\\ntitle = \"The schedule will be published soon.\"" > data/schedule.toml

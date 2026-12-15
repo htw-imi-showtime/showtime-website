@@ -6,7 +6,7 @@ on:
       - m3-imageUpdate
   pull_request:
     paths:
-      - 'content/ss26/**'
+      - 'content/ws26/**'
   workflow_dispatch:
 
 jobs:
@@ -26,7 +26,7 @@ jobs:
     - name: check project folder name convention
       run: |
         PID=$(bin/check-project-update-pr/extract_pid_from_pr_title.sh "$PR_TITLE")
-        ls content/ss26/**/$PID-*
+        ls content/ws26/**/$PID-*
 
         
   check-disk-usage:
