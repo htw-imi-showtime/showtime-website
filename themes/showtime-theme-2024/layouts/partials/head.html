@@ -9,7 +9,7 @@
 {{ end }}
 
 {{  $sassPrintTemplate := resources.Get "sass/print.template" }}
-{{- $options := dict "transpiler" "libsass" "targetPath" "css/print.css" }}
+
 {{- with $sassPrintTemplate  | resources.ExecuteAsTemplate "print.scss" . | toCSS $options  | minify | fingerprint -}}
    <link media="print" rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
 {{ end }}
