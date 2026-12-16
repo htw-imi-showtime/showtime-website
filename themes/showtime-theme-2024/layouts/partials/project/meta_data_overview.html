@@ -2,7 +2,7 @@
 {{/* put disk usage data into a dict */}}
 {{/* see Makefile -> disk_usage_update */}}
 {{ $disk_usages := dict }}
-{{ range .Site.Data.disk_usage.disk_usage }}
+{{ range hugo.Data.disk_usage.disk_usage }}
     {{ $disk_usages = merge $disk_usages (dict  .path .size )}}
 {{ end }}
 

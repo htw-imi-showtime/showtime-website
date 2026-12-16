@@ -1,0 +1,4 @@
+{{- $username := .Get 0 -}}
+{{- $gistID := .Get 1 -}}
+
+<script src="https://gist.github.com/{{ $username }}/{{ $gistID }}.js"></script>

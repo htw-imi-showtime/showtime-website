@@ -16,7 +16,7 @@
             {{ $semester := .Site.Params.current_semester }}
             {{ $semester_projects := where $.Site.Pages "Section" $semester}}
             
-            {{ range .Site.Data.schedule.slot }}
+            {{ range hugo.Data.schedule.slot }}
             
             {{ $slot_title := .title }}
             {{ $slot_text := "" }}

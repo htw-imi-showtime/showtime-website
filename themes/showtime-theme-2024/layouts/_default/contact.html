@@ -10,7 +10,7 @@
         </section>
     </header>
     <main class="contacts">
-        {{ range .Site.Data.contacts.contacts }}
+        {{ range hugo.Data.contacts.contacts }}
             <section>
                 <h3 class="no-underscore">{{ .title }}</h3>
                 <p>
